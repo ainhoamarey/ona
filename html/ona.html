@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../style/ona.css">
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+<header>
+    <div class="logo">
+        <img src="../imagenes/otras/ONALOGO.png" alt="Logo de la tienda">
+    </div>
+    <nav id="nav-menu">
+        <a href="../index.html">Inicio</a>
+        <a href="../html/colecciones.html">Colecciones</a>
+        <a href="../html/contacto.html">Contacto</a>
+        <a href="../html/ona.html">Sobre Ona</a>
+    </nav>
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="carrito">
+        <a href="../html/carro.html"><span class="icon-cart"></span><span id="cart-count">0</span></a>
+    </div>
+</header>
+<body class="ona">
+
+<h1>sobre ona</h1>
+<p>Onashop surge como marca a raiz de la pandemia por el covid-19, en la que dos hermanas se unen  para crear una encantadora tienda 
+    de manualidades. montamos todo lo necesario en una habitacion en nuestra casa para poder ponernos manos a la obra con las manualidades
+</p>
+    <img src="../imagenes/otras/nosotras.png" alt="">
+
+<p>gran parte del tiempo la invertiamos en buscar ideas, y trucos para poder hacer nuestros proyectos.</p>
+    
+<p>    El canal de cominicacion principal para hacer llegar nuestro trabajo, ha sido Instagram, hasta que por la pagina de Etsy 
+    nos dirigiamos a gran parte de europa, haciendo los envios por correo. 
+</p>
+    
+<img src="../imagenes/otras/onalo.jpeg" alt="logo de resina">
+    <p>posteriormente, poco a poco nos hemos ido adentrando a ferias de manualidades para vender nuestros productos.
+
+        <img src="../imagenes/otras/resinahacer.png" alt="haciendo resina">
+    </p>
+    <p>     Me alegra verte por aquí, y que este sea un espacio para compartir con vosotros lo que hacemos. Y como no, si algo te gusta, 
+        que lo puedas adquirir o simplemente que sirva de inspiración para otros.
+    
+    </p>
+
+    <img src="../imagenes/otras/feria.jpeg" alt="">
+    
+    <script src="../js/cart.js"></script>
+    <script>
+    // Hamburger menu functionality
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+    </script>
+</body>
+<footer>
+    <div class="logo-instagram">
+        <a href="https://www.instagram.com/onashop.es" target="_blank"><span class="icon-instagram"></span></a>
+        <h5>@onashop.es</h5>
+    </div>
+</footer>
+</html>

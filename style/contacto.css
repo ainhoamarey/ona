@@ -1,0 +1,223 @@
+
+*{ 
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: titulos;
+    src: url(eyes_wide_open/Eyes\ Wide\ Open\ Bold\ Personal\ Use.ttf);
+}
+@font-face {
+    font-family: parrafos;
+    src: url(Open_Sans/OpenSans-VariableFont_wdth\,wght.ttf);
+}
+h1{
+    font-family: titulos;
+    font-style: normal;
+    width: 500%;
+    size: 13%;
+    line-height: normal;
+    color: #FA3750;
+
+}
+
+    header {
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center;
+        width: 100%;
+        max-width: 100vw;
+        background-color: #FFA196;
+        padding: 10px 20px;
+        position: relative;
+        min-height: 60px;
+        box-sizing: border-box;
+    }
+
+
+    .logo img {
+        width: 60px;
+        height: auto;
+        max-width: 100%;
+    }
+    
+    nav {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        max-width: calc(100vw - 200px);
+    }
+    
+    nav a {
+        text-decoration: none; 
+        color: white; 
+        font-size: 16px;
+        font-family: parrafos;
+        white-space: nowrap;
+        transition: color 0.3s;
+    }
+    
+    nav a:hover {
+        color: #FA3750;
+        background-color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+    }
+    .carrito{
+        display: flex;
+        align-items: center;
+        min-width: 60px;
+        flex-shrink: 0;
+    }
+    
+    .carrito a {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        color: white;
+    }
+    
+    .icon-cart {
+        color: white;
+        font-size: 20px;
+        margin-right: 5px;
+    }
+
+footer {
+    background-color: #f0f0f0;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    background-color: #FFA196;
+}
+
+.logo-instagram {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.icon-instagram {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+align-items: center;
+color: white;
+text-decoration: none;
+}
+
+h5 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/*pagina de contacto */
+form {
+    max-width: 500px;
+    padding: 20px;
+    background-color: #F7D256;
+    border-radius: 5px;
+    margin-left: 40%;
+    margin-top: 5%;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+input[type="text"],input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,input[type="email"]:focus,textarea:focus {
+    outline: none;
+    border: 5px solid #FA3750;
+}
+
+button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    background-color: #ff5252;
+    border: 2px solid #000;
+    border-radius: 10px;
+    box-shadow: 5px 5px 0px #000;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-left: 50%;
+}
+
+button:hover {
+    background-color: #fff;
+    color: #ff5252;
+    border: 2px solid #ff5252;
+    box-shadow: 5px 5px 0px #ff5252;
+  }
+
+button:active {
+    background-color: #fcf414;
+    box-shadow: none;
+    transform: translateY(4px);
+  }
+
+  @media (max-width: 767px)  {
+    nav {
+        display: block;
+        margin-top: 10px;
+    }
+    nav a {
+        display: block;
+        text-decoration: none;
+        color: white;
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    
+    /* Footer Styles */
+    footer {
+        background-color: #FFA196;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    /* Contact Form Styles */
+    form {
+        max-width: 90%;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #F7D256;
+        border-radius: 5px;
+    }
+    
+    input[type="text"], input[type="email"], textarea {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    
+    button {
+        width: 100%;
+        padding: 10px 20px;
+        font-size: 18px;
+        border-radius: 10px;
+        margin-top: 15px;
+    }
+}
+
+

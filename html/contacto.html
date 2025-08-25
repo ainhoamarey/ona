@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Ona Resina</title>
+
+    <!-- Hojas de estilo -->
+    <link rel="stylesheet" href="../style/contacto.css"> <!-- Estilos específicos para la página de contacto -->
+    <link rel="stylesheet" href="../style/style.css"> <!-- Estilos generales de la web -->
+
+    <!-- Script general del proyecto (se ejecuta después de cargar el DOM gracias a defer) -->
+    <script src="../proyecto.js" defer></script>
+</head>
+
+<!-- CABECERA con logo, menú, botón hamburguesa y carrito -->
+<header>
+    <div class="logo">
+        <img src="../imagenes/otras/ONALOGO.png" alt="Logo de la tienda">
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav id="nav-menu">
+        <a href="../index.html">Inicio</a>
+        <a href="../html/colecciones.html">Colecciones</a>
+        <a href="../html/contacto.html">Contacto</a>
+        <a href="../html/ona.html">Sobre Ona</a>
+    </nav>
+
+    <!-- Botón hamburguesa para móviles -->
+    <div class="hamburger" id="hamburger">
+        <span></span> <!-- Línea 1 -->
+        <span></span> <!-- Línea 2 -->
+        <span></span> <!-- Línea 3 -->
+    </div>
+
+    <!-- Icono del carrito con contador -->
+    <div class="carrito">
+        <a href="../html/carro.html">
+            <span class="icon-cart"></span>
+            <span id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<body>
+    <!-- CONTENEDOR principal del formulario de contacto -->
+    <div class="contact-container">
+        <!-- Formulario de contacto -->
+        <!-- action: archivo PHP que procesará los datos -->
+        <!-- onsubmit: función de JS para validar antes de enviar -->
+        <form action="../formulario_contacto.php" method="post" onsubmit="return validarFormulario()">
+            <!-- Campos de entrada -->
+            <label for="nombre">
+                <input type="text" name="nombre" id="nombre" placeholder="Nombre*" required size="100">
+            </label>
+            
+            <label for="correo">
+                <input type="email" name="correo" id="correo" placeholder="Correo electrónico*" required>
+            </label>
+            
+            <label for="telefono">
+                <input type="text" name="telefono" id="telefono" placeholder="Teléfono (opcional)" maxlength="9">
+            </label>
+            
+            <label for="comentario">
+                <input type="text" name="comentario" id="comentario" placeholder="Comentario*" required>
+            </label>
+
+            <!-- Botón de envío -->
+            <button type="submit">Enviar</button>
+        </form>
+
+        <!-- ENLACES a redes sociales -->
+        <div class="social-links">
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/onashop.es" target="_blank">
+                <span class="icon-instagram"></span>
+            </a>
+            <!-- Etsy -->
+            <a href="https://www.etsy.com/shop/onashop" target="_blank">
+                <span class="icon-etsy">E</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Script de validaciones (puede contener funciones como validarFormulario) -->
+    <script src="verificaciones.js"></script>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <div class="logo-instagram">
+            <a href="https://www.instagram.com/onashop.es" target="_blank">
+                <span class="icon-instagram"></span>
+            </a>
+            <h5>@onashop.es</h5>
+        </div>
+    </footer>
+
+    <!-- Script del carrito (maneja el contador y productos en localStorage) -->
+    <script src="../js/cart.js"></script>
+
+    <!-- Script para el menú hamburguesa -->
+    <script>
+    // Seleccionamos el botón hamburguesa y el menú
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    // Alterna la clase "active" cuando se hace clic en el botón hamburguesa
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    
+    // Al hacer clic en un enlace del menú, se cierra el menú
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+    </script>
+</body>
+</html>

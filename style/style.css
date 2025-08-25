@@ -1,0 +1,272 @@
+@font-face {
+  font-family: 'icomoon';
+  src:  url('../fonts/icomoon.eot?57xtkg');
+  src:  url('../fonts/icomoon.eot?57xtkg#iefix') format('embedded-opentype'),
+    url('../fonts/icomoon.ttf?57xtkg') format('truetype'),
+    url('../fonts/icomoon.woff?57xtkg') format('woff'),
+    url('../fonts/icomoon.svg?57xtkg#icomoon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'icomoon' !important;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  
+  /* Enable Ligatures ================ */
+  letter-spacing: 0;
+  -webkit-font-feature-settings: "liga";
+  -moz-font-feature-settings: "liga=1";
+  -moz-font-feature-settings: "liga";
+  -ms-font-feature-settings: "liga" 1;
+  font-feature-settings: "liga";
+  -webkit-font-variant-ligatures: discretionary-ligatures;
+  font-variant-ligatures: discretionary-ligatures;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-cart:before {
+  content: "\e93a";
+}
+.icon-mail2:before {
+  content: "\ea84";
+}
+.icon-instagram:before {
+  content: "\ea92";
+}
+.icon-etsy {
+  font-weight: bold;
+  font-size: 24px;
+}
+
+/* Cart counter styles */
+#cart-count {
+  background-color: #FA3750;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  margin-left: 5px;
+  min-width: 18px;
+  text-align: center;
+  display: inline-block;
+}
+
+/* Remove underline from cart link */
+.carrito a {
+  text-decoration: none;
+}
+
+/* Header responsive layout */
+header {
+  position: relative;
+  z-index: 1001;
+}
+
+/* Hamburger menu styles */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  margin: 3px 0;
+  transition: 0.3s;
+  border-radius: 2px;
+}
+
+.hamburger.active span:nth-child(1) {
+  transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.active span:nth-child(3) {
+  transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Social links styling for contact page */
+.contact-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 30px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.contact-container form {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-container form input,
+.contact-container form button {
+  padding: 12px;
+  border: 2px solid #FFA196;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.contact-container form button {
+  background-color: #FFA196;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin: 0 auto;
+  width: fit-content;
+  padding: 12px 30px;
+}
+
+.contact-container form button:hover {
+  background-color: #FA3750;
+}
+
+.social-links {
+  display: flex;
+  flex-direction: row;
+  gap: 30px;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background-color: #FFA196;
+  border-radius: 50%;
+  text-decoration: none;
+  color: white;
+  font-size: 32px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.social-links a:hover {
+  background-color: #FA3750;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* Global overflow prevention */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+}
+
+/* Mobile responsive styles */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+  
+  nav {
+    position: fixed;
+    top: 70px;
+    left: -100%;
+    width: 100vw;
+    height: calc(100vh - 70px);
+    background-color: #FFA196;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    transition: left 0.3s ease;
+    z-index: 1000;
+    padding: 50px 20px 20px 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+  
+  nav.active {
+    left: 0;
+  }
+  
+  nav a {
+    font-size: 20px;
+    margin: 15px 0;
+    padding: 15px 20px;
+    width: 100%;
+    max-width: 300px;
+    text-align: center;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    display: block;
+  }
+  
+  nav a:hover {
+    background-color: white;
+    color: #FA3750;
+  }
+  
+  .contact-container {
+    padding: 20px;
+    width: 100%;
+    max-width: 100vw;
+  }
+  
+  .contact-container form button {
+    width: 100%;
+    margin: 20px 0;
+  }
+  
+  .social-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .social-links a {
+    width: 70px;
+    height: 70px;
+    font-size: 28px;
+  }
+  
+  /* Prevent horizontal overflow on all elements */
+  .productos {
+    width: 100%;
+    max-width: 100vw;
+    padding: 0 10px;
+  }
+  
+  .imagennumeros {
+    width: 100%;
+    max-width: 100vw;
+  }
+  
+  h1 {
+    width: 100%;
+    max-width: 100vw;
+    font-size: 1.8rem;
+    padding: 0 20px;
+    text-align: center;
+    margin: 20px 0;
+  }
+}

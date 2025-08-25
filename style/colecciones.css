@@ -1,0 +1,455 @@
+*{ 
+    margin: 0;
+    padding: 0;
+}
+
+@font-face {
+    font-family: titulos;
+    src: url(eyes_wide_open/Eyes\ Wide\ Open\ Bold\ Personal\ Use.ttf);
+}
+@font-face {
+    font-family: parrafos;
+    src: url(Open_Sans/OpenSans-VariableFont_wdth\,wght.ttf);
+}
+h1{
+    font-family: titulos;
+    font-style: normal;
+    width: 500%;
+    size: 13%;
+    line-height: normal;
+    color: #FA3750;
+
+}
+
+header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    width: 100%;
+    max-width: 100vw;
+    background-color: #FFA196;
+    padding: 10px 20px;
+    position: relative;
+    min-height: 60px;
+    box-sizing: border-box;
+}
+
+
+.logo img {
+    width: 60px;
+    height: auto;
+    max-width: 100%;
+}
+
+nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    max-width: calc(100vw - 200px);
+}
+
+nav a {
+    text-decoration: none; 
+    color: white; 
+    font-size: 16px;
+    font-family: parrafos;
+    white-space: nowrap;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #FA3750;
+    background-color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+.carrito{
+    display: flex;
+    align-items: center;
+    min-width: 60px;
+    flex-shrink: 0;
+}
+
+.carrito a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+}
+
+.icon-cart {
+    color: white;
+    font-size: 20px;
+    margin-right: 5px;
+}
+
+
+footer {
+    background-color: #f0f0f0;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    background-color: #FFA196;
+}
+
+.logo-instagram {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.icon-instagram {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+align-items: center;
+color: white;
+}
+
+h5 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+
+/*colecciones */
+
+.llaveros img,.marcapaginas img,.bandejas img,.placas img{
+width: 60%;
+margin-top: 5%;
+
+}
+.llaveros,.marcapaginas,.bandejas,.placas{
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    margin-right: 2%;
+    margin-left: 2%;
+    width: 100%;
+   
+}
+
+.llaveros h1,.marcapaginas h1,.bandejas h1,.placas h1{
+    width: 100%;
+    padding: 2%;
+    margin-left: -10%;
+}
+
+figure{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 30%;
+
+}
+figcaption{
+    width: 100%;
+}
+.marcapaginas,.bandejas,.placas{
+    margin-top: 10%;
+}
+
+button{
+    display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10rem;
+  transition: all 0.02s;
+  font-weight: bold;
+  color: rgb(37, 37, 37);
+  z-index: 0;
+  background: linear-gradient(to right, #FA3750, #F7D256);
+}
+button:hover {
+    background: #F7D256;
+    color: black;
+  }
+
+  /* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    font-family: titulos;
+    font-style: normal;
+    font-size: 24px;
+    line-height: normal;
+    color: #FA3750;
+    text-align: center;
+    margin: 20px 0;
+}
+
+/* Estilos para el encabezado */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background-color: #FFA196;
+    padding: 10px;
+    position: relative;
+}
+
+.logo img {
+    width: 50px;
+}
+
+
+
+.menu-icon {
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+
+.carrito {
+    width: 24px;
+}
+
+.icon-cart {
+    color: white;
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+/* Estilos para el pie de página */
+footer {
+    background-color: #FFA196;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+}
+
+.logo-instagram {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: white;
+}
+
+.icon-instagram {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    color: white;
+}
+
+h5 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/* Estilos para la imagen principal */
+.imagennumeros {
+    width: 100%;
+    height: auto;
+}
+
+/* Estilos para la sección de productos */
+.productos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.producto1, .producto2, .producto3, .producto4, .producto5, .producto6, .producto7, .producto8, .producto9 {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    font-family: parrafos;
+}
+
+.productos img {
+    width: 70%;
+}
+
+.producto p {
+    margin: 5px 0;
+}
+
+/* Estilos para la sección sobre nosotras */
+.sobre-nosotras {
+    overflow: hidden;
+    padding: 20px;
+    text-align: center;
+}
+
+.sobre-nosotras img {
+    float: none;
+    display: block;
+    margin: 0 auto 20px;
+    width: 80%;
+}
+
+.sobre-nosotras p {
+    text-align: center;
+    margin: 0 auto;
+    width: 90%;
+    font-family: parrafos;
+}
+
+/* Estilos para los productos llaveros, marcapáginas, bandejas, placas */
+.llaveros img, .marcapaginas img, .bandejas img, .placas img {
+    width: 60%;
+    margin-top: 5%;
+}
+
+.llaveros, .marcapaginas, .bandejas, .placas {
+    display: flex;
+    flex-wrap: wrap;
+    text-align: center;
+    margin-right: 2%;
+    margin-left: 2%;
+    width: 100%;
+}
+
+.llaveros h1, .marcapaginas h1, .bandejas h1, .placas h1 {
+    width: 100%;
+    padding: 2%;
+    margin-left: -10%;
+}
+
+figure {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    width: 30%;
+}
+
+figcaption {
+    width: 100%;
+}
+
+.marcapaginas, .bandejas, .placas {
+    margin-top: 10%;
+}
+
+/* Estilos para el botón */
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 30px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10rem;
+    transition: all 0.02s;
+    font-weight: bold;
+    color: rgb(37, 37, 37);
+    z-index: 0;
+    background: linear-gradient(to right, #FA3750, #F7D256);
+}
+
+button:hover {
+    background: #F7D256;
+    color: black;
+}
+
+/* Media queries para pantallas más grandes */
+@media (max-width: 767px) {
+    
+    h1 {
+        font-size: 32px;
+    }
+
+    .logo img {
+        width: 80px;
+    }
+
+    nav a {
+        font-size: 18px;
+    }
+
+    .carrito {
+        min-width: 80px;
+    }
+
+    .icon-cart {
+        font-size: 24px;
+    }
+
+
+    .productos {
+        justify-content: space-between;
+    }
+
+    .producto1, .producto2, .producto3, .producto4, .producto5, .producto6, .producto7, .producto8, .producto9 {
+        width: calc(33.33% - 20px);
+    }
+
+    .sobre-nosotras img {
+        float: left;
+        margin-right: 20px;
+        width: 40%;
+    }
+    .hamburger {
+        display: none;
+    }
+    
+    nav {
+        position: static;
+        width: auto;
+        height: auto;
+        background-color: transparent;
+        flex-direction: row;
+        padding: 0;
+        max-width: calc(100vw - 200px);
+        flex: 1;
+        justify-content: center;
+        gap: 15px;
+    }
+    
+    nav a {
+        font-size: 16px;
+        margin: 0;
+        padding: 5px 10px;
+        width: auto;
+        max-width: none;
+        white-space: nowrap;
+        border-radius: 5px;
+    }
+    
+    nav a:hover {
+        color: #FA3750;
+        background-color: white;
+    }
+}
+
+/* Media queries para pantallas pequeñas */
+@media (max-width: 768px) {
+    .llaveros img, .marcapaginas img, .bandejas img, .placas img {
+        width: 80%;
+    }
+
+    .llaveros, .marcapaginas, .bandejas, .placas {
+        margin: 0 auto;
+    }
+
+    .llaveros h1, .marcapaginas h1, .bandejas h1, .placas h1 {
+        margin-left: 0;
+        text-align: center;
+    }
+
+    figure {
+        width: 90%;
+    }
+
+    button {
+        width: 80%;
+        margin: 0 auto;
+    }
+}

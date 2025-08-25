@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>Carrito de compra</title>
+
+    <!-- Hojas de estilo específicas para el carrito y generales -->
+    <link rel="stylesheet" href="../style/carro.css">
+    <link rel="stylesheet" href="../style/style.css">
+</head>
+
+<!-- CABECERA con logo, menú y carrito -->
+<header>
+    <div class="logo">
+        <img src="../imagenes/otras/ONALOGO.png" alt="Logo de la tienda">
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav id="nav-menu">
+        <a href="../index.html">Inicio</a>
+        <a href="../html/colecciones.html">Colecciones</a>
+        <a href="../html/contacto.html">Contacto</a>
+        <a href="../html/ona.html">Sobre Ona</a>
+    </nav>
+
+    <!-- Botón hamburguesa para móviles -->
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Enlace al carrito con icono y contador -->
+    <div class="carrito">
+        <a href="../html/carro.html">
+            <span class="icon-cart"></span>
+            <span id="cart-count">0</span>
+        </a>
+    </div>
+</header>
+
+<body>
+    <main>
+        <!-- Título principal -->
+        <h1>Carrito</h1>
+
+        <!-- Aquí se inyectan los productos del carrito con JavaScript -->
+        <div id="cart-items"></div>
+
+        <!-- Total de la compra -->
+        <h2>Total: <span id="total">0.00</span>€</h2>
+
+        <!-- Formulario de datos del cliente -->
+        <form id="checkout-form" action="../formulario_carrito.php" method="POST">
+            <!-- Campos de datos personales -->
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" required><br><br>
+
+            <label for="telefono">Teléfono:</label>
+            <!-- pattern obliga a que empiece por 6, 7 u 8 y tenga 9 cifras -->
+            <input type="tel" id="telefono" name="telefono" pattern="[678]\d{8}" 
+                   title="Debe empezar por 6, 7 u 8 y tener 9 cifras" required><br><br>
+
+            <label for="calle">Calle:</label>
+            <input type="text" id="calle" name="calle" required><br><br>
+
+            <label for="localidad">Localidad:</label>
+            <input type="text" id="localidad" name="localidad" required><br><br>
+
+            <label for="provincia">Provincia:</label>
+            <!-- Desplegable con todas las provincias de España -->
+            <select id="provincia" name="provincia" required>
+                <option value="" disabled selected>Seleccione una provincia</option>
+                <option value="02">Albacete</option>
+                <option value="03">Alicante</option>
+                <option value="04">Almería</option>
+                <option value="01">Álava</option>
+                <option value="33">Asturias</option>
+                <option value="05">Ávila</option>
+                <option value="06">Badajoz</option>
+                <option value="07">Baleares</option>
+                <option value="08">Barcelona</option>
+                <option value="48">Bizkaia</option>
+                <option value="09">Burgos</option>
+                <option value="10">Cáceres</option>
+                <option value="11">Cádiz</option>
+                <option value="39">Cantabria</option>
+                <option value="12">Castellón</option>
+                <option value="51">Ceuta</option>
+                <option value="13">Ciudad Real</option>
+                <option value="14">Córdoba</option>
+                <option value="15">Coruña</option>
+                <option value="16">Cuenca</option>
+                <option value="20">Gipuzkoa</option>
+                <option value="17">Girona</option>
+                <option value="18">Granada</option>
+                <option value="19">Guadalajara</option>
+                <option value="21">Huelva</option>
+                <option value="22">Huesca</option>
+                <option value="23">Jaén</option>
+                <option value="24">León</option>
+                <option value="25">Lleida</option>
+                <option value="27">Lugo</option>
+                <option value="28">Madrid</option>
+                <option value="29">Málaga</option>
+                <option value="52">Melilla</option>
+                <option value="30">Murcia</option>
+                <option value="32">Ourense</option>
+                <option value="34">Palencia</option>
+                <option value="35">Palmas (Las)</option>
+                <option value="36">Pontevedra</option>
+                <option value="26">Rioja (La)</option>
+                <option value="37">Salamanca</option>
+                <option value="38">Santa Cruz de Tenerife</option>
+                <option value="40">Segovia</option>
+                <option value="41">Sevilla</option>
+                <option value="42">Soria</option>
+                <option value="43">Tarragona</option>
+                <option value="44">Teruel</option>
+                <option value="45">Toledo</option>
+                <option value="46">Valencia</option>
+                <option value="47">Valladolid</option>
+                <option value="49">Zamora</option>
+                <option value="50">Zaragoza</option>
+            </select><br><br>
+
+            <label for="codigo_postal">Código Postal:</label>
+            <!-- pattern obliga a 5 dígitos -->
+            <input type="text" id="codigo_postal" name="codigo_postal" 
+                   pattern="\d{5}" title="Debe contener 5 dígitos" required><br><br>
+
+            <label for="total_compra">Total de la Compra:</label>
+            <!-- Campo que se completa automáticamente con JS -->
+            <input type="number" id="total_compra" name="total_compra" step="0.01" required><br><br>
+
+            <!-- Campo oculto con fecha/hora de la compra (rellenado por PHP en servidor) -->
+            <input type="hidden" id="fecha" name="fecha" value="<?php echo date('Y-m-d H:i:s'); ?>">
+
+            <!-- Botón de enviar -->
+            <button type="submit">Enviar</button>
+        </form>
+
+        <!-- Mensajes de error de validación -->
+        <div id="error-messages"></div>
+
+        <!-- Script que maneja el carrito -->
+        <script>
+        // Muestra los productos guardados en localStorage
+        function displayCartItems() {
+            const cartItemsElement = document.getElementById('cart-items');
+            const totalElement = document.getElementById('total');
+            const totalCompraElement = document.getElementById('total_compra');
+            const cartCountElement = document.getElementById('cart-count');
+
+            // Recuperar productos desde localStorage
+            let cartItems = localStorage.getItem('cartItems') ? JSON.parse(localStorage.getItem('cartItems')) : [];
+            let totalPrice = 0;
+            let totalCount = 0;
+
+            cartItemsElement.innerHTML = '';
+
+            // Recorremos cada producto
+            cartItems.forEach((item, index) => {
+                if (!item.quantity) {
+                    item.quantity = 1; // si no tiene cantidad, ponemos 1
+                }
+                
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'cart-item';
+                
+                const itemPrice = parseFloat(item.price);
+                
+                // Estructura HTML de cada producto en el carrito
+                cartItemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <h4>${item.name}</h4>
+                    <p>Precio: ${itemPrice.toFixed(2)}€</p>
+                    <button class="decrease" data-index="${index}">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="increase" data-index="${index}">+</button>
+                    <p>Subtotal: ${(itemPrice * item.quantity).toFixed(2)}€</p>
+                    <button class="remove-item" data-index="${index}">X</button>
+                `;
+                cartItemsElement.appendChild(cartItemElement);
+
+                // Sumamos totales
+                totalPrice += itemPrice * item.quantity;
+                totalCount += item.quantity;
+            });
+
+            // Mostrar totales
+            totalElement.textContent = totalPrice.toFixed(2);
+            totalCompraElement.value = totalPrice.toFixed(2);
+            
+            // Actualizar contador del carrito
+            if (cartCountElement) {
+                cartCountElement.textContent = totalCount;
+            }
+            localStorage.setItem('cartCount', totalCount);
+
+            // Botones para aumentar cantidad
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    cartItems[index].quantity++;
+                    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                    displayCartItems();
+                });
+            });
+
+            // Botones para disminuir cantidad
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    if (cartItems[index].quantity > 1) {
+                        cartItems[index].quantity--;
+                    } else {
+                        cartItems.splice(index, 1); // si queda 0 se borra
+                    }
+                    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                    displayCartItems();
+                });
+            });
+
+            // Botones para eliminar producto
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const index = e.target.getAttribute('data-index');
+                    cartItems.splice(index, 1);
+                    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+                    displayCartItems();
+                });
+            });
+        }
+
+        // Llamamos a la función al cargar la página
+        window.onload = displayCartItems;
+
+        // Validación del formulario antes de enviar
+        function validateForm(event) {
+            event.preventDefault();
+            const telefono = document.querySelector('input[name="telefono"]').value;
+            const codigoPostal = document.querySelector('input[name="codigo_postal"]').value;
+            const provincia = document.querySelector('select[name="provincia"]').value;
+            const errorMessages = document.getElementById('error-messages');
+
+            errorMessages.innerHTML = '';
+            let isValid = true;
+
+            // Validación teléfono
+            const telefonoRegex = /^[678]\d{8}$/;
+            if (!telefonoRegex.test(telefono)) {
+                isValid = false;
+                errorMessages.innerHTML += '<p>El teléfono debe tener 9 números y comenzar con 6, 7, o 8.</p>';
+            }
+
+            // Validación código postal
+            const codigoPostalRegex = /^\d{5}$/;
+            if (!codigoPostalRegex.test(codigoPostal)) {
+                isValid = false;
+                errorMessages.innerHTML += '<p>El código postal debe tener 5 dígitos.</p>';
+            }
+
+            // Validación provincia con CP
+            const provinciaCodigo = codigoPostal.substring(0, 2);
+            if (provinciaCodigo !== provincia) {
+                isValid = false;
+                errorMessages.innerHTML += '<p>La provincia seleccionada no coincide con el código postal.</p>';
+            }
+
+            // Si todo es válido, se envía el formulario
+            if (isValid) {
+                document.getElementById('checkout-form').submit();
+            }
+        }
+
+        // Asociamos la validación al formulario
+        document.getElementById('checkout-form').addEventListener('submit', validateForm);
+        
+        // Lógica del menú hamburguesa
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', function() {
+          hamburger.classList.toggle('active');
+          navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('nav a').forEach(link => {
+          link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+          });
+        });
+        </script>
+    </main>
+    
+</body>
+</html>

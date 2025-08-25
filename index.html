@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es"> 
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>ona resina</title> 
+  
+  <!-- Hojas de estilos CSS -->
+  <link rel="stylesheet" href="style/inicio.css">
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+  <!-- CABECERA de la página -->
+  <header>
+    <!-- Logo de la tienda -->
+    <div class="logo">
+      <img src="imagenes/otras/ONALOGO.png" alt="Logo de la tienda">
+    </div>
+
+    <!-- Menú de navegación -->
+    <nav id="nav-menu">
+      <a href="index.html">Inicio</a>
+      <a href="html/colecciones.html">Colecciones</a>
+      <a href="html/contacto.html">Contacto</a>
+      <a href="html/ona.html">Sobre Ona</a>
+    </nav>
+
+    <!-- Botón "hamburguesa" para móviles -->
+    <div class="hamburger" id="hamburger">
+      <span></span> <!-- Línea 1 -->
+      <span></span> <!-- Línea 2 -->
+      <span></span> <!-- Línea 3 -->
+    </div>
+
+    <!-- Carrito de compras con contador -->
+    <div class="carrito">
+      <a href="html/carro.html">
+        <span class="icon-cart"></span> <!-- Icono del carrito -->
+        <span id="cart-count">0</span> <!-- Contador de productos -->
+      </a>
+    </div>
+  </header>
+
+  <!-- Título principal -->
+  <h1>Esto es Onashop</h1>
+
+  <!-- Imagen destacada de inicio -->
+  <img src="imagenes/otras/principal.png" alt="Imagen de inicio" class="imagennumeros">
+
+  <!-- Sección principal de productos -->
+  <main class="productos">
+    <!-- Cada div representa un producto -->
+    <div class="producto1">
+      <img src="imagenes/llaveros/letraFruta.jpg" alt="llavero fruta">
+      <p>Llavero de letra con frutas</p>
+      <p>Precio: 4.00€</p>
+    </div>
+
+    <div class="producto2">
+      <img src="imagenes/llaveros/glam.jpg" alt="letra negro">
+      <p>Llavero de letra en negro y dorado</p>
+      <p>Precio: 4.00€</p>
+    </div>
+
+    <div class="producto3">
+      <img src="imagenes/llaveros/america.jpg" alt="llavero capitan america">
+      <p>Llavero Capitán América</p>
+      <p>Precio: 4.00€</p>
+    </div>
+
+    <div class="producto4">
+      <img src="imagenes/marcapaginas/harrypotter.JPG" alt="marcapaginas harry potter">
+      <p>Marcapáginas de Harry Potter</p>
+      <p>Precio: 5.00€</p>
+    </div>
+
+    <div class="producto5">
+      <img src="imagenes/marcapaginas/moradodorado.jpg" alt="marcapaginas morado y dorado">
+      <p>Marcapáginas morado con papel dorado</p>
+      <p>Precio: 5.00€</p>
+    </div>
+
+    <div class="producto6">
+      <img src="imagenes/bandejas/bandejafuxia.jpg" alt="bandeja fucsia">
+      <p>Bandeja color fucsia y dorado</p>
+      <p>Precio: 20.00€</p>
+    </div>
+
+    <div class="producto7">
+      <img src="imagenes/placas/marmol.JPG" alt="placa de perro de marmol">
+      <p>Placa de perro estilo mármol</p>
+      <p>Precio: 7.00€</p>
+    </div>
+
+    <div class="producto8">
+      <img src="imagenes/marcapaginas/purpurinanombre.jpg" alt="marcapaginas de nombres">
+      <p>Marcapáginas de purpurina con nombre</p>
+      <p>Precio: 6.00€</p>
+    </div>
+
+    <div class="producto9">
+      <img src="imagenes/bandejas/bandejaflores.jpg" alt="bandeja azul">
+      <p>Bandeja azul pastel y dorado</p>
+      <p>Precio: 20.00€</p>
+    </div>
+  </main>
+
+  <!-- Sección informativa "Sobre nosotras" -->
+  <section class="sobre-nosotras">
+    <h1>Sobre nosotras</h1>
+    <div class="contenidoSN">
+      <img src="imagenes/otras/nosotras1.jpeg" alt="Imagen de Sobre Mí">
+      <p>
+        ¡Hola! Somos Nayara y Ainhoa, dos hermanas apasionadas por la creatividad y el arte.  
+        Nos encanta transmitir nuestra alegría a través de nuestros accesorios artesanales.  
+        Cada pieza que creamos refleja nuestra dedicación y amor por lo que hacemos.  
+        ¡Gracias por ser parte de nuestra aventura!
+      </p>
+    </div>
+  </section>
+
+  <!-- Pie de página -->
+  <footer>
+    <div class="logo-instagram">
+      <!-- Enlace a Instagram, abre en nueva pestaña -->
+      <a href="https://www.instagram.com/onashop.es/" target="_blank">
+        <span class="icon-instagram"></span> <!-- Icono de Instagram -->
+      </a>
+      <h5>@onashop.es</h5>
+    </div>
+  </footer>
+
+  <!-- Script externo del carrito -->
+  <script src="js/cart.js"></script>
+
+  <!-- Script interno: controla el menú hamburguesa -->
+  <script>
+    // Seleccionamos el botón hamburguesa y el menú
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    // Al hacer clic en el botón hamburguesa se alterna la clase "active"
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    
+    // Cuando haces clic en un enlace del menú, se cierra el menú
+    document.querySelectorAll('nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
